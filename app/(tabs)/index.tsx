@@ -1,164 +1,204 @@
-// Importa React e o hook useState para controlar estados (email e senha digitados)
-import React, { useState } from "react";
-// Importa componentes básicos do React Native
+import React from 'react';
 import {
-  ImageBackground, // Permite usar uma imagem como plano de fundo
-  StyleSheet,      // Define estilos
-  Text,            // Exibe textos
-  View,            // Container de layout
-  Image            // Para exibir a logo
-} from "react-native";
-// Importa navegação do Expo Router
-import { Link, useRouter } from "expo-router";
-// Importa componentes customizados (inputs e botões que você criou)
-import FormInput from "../../components/FormInputTD241T";
-import PrimaryButton from "../../components/PrimaryButtonTDS241T";
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  Image,
+  ScrollView,
+  Dimensions
+} from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 
-// 🔹 Tela de Login
-export default function LoginScreen(): React.ReactElement {
-  // Estados controlando os valores dos inputs
-  const [email, setEmail] = useState(""); // Estado do campo email
-  const [senha, setSenha] = useState(""); // Estado do campo senha
-  const router = useRouter();             // Hook para navegação
+const { width, height } = Dimensions.get('window');
 
-  // Função executada ao clicar no botão "Entrar"
-  function handleLogin() {
-    // Se email ou senha estiverem vazios, mostra alerta
-    if (!email || !senha) {
-      alert("Preencha e-mail e senha.");
-      return;
-    }
-    // Aqui, em app real, entraria a autenticação (ex.: Firebase)
-    router.push("/homeTDS241T"); // Se ok, vai para tela Home
-  }
+const WelcomeScreen = () => {
+  const handleGetStarted = () => {
+    console.log('Botão pressionado - Começar agora!');
+    // Navegação para a próxima tela aqui
+  };
+
+  const handleSignIn = () => {
+    console.log('Botão pressionado - Entrar');
+    // Navegação para tela de login aqui
+  };
 
   return (
-    // Imagem de fundo da tela
-    <ImageBackground
-      source={require("../../assets/images/bg-society.png")} // Caminho da imagem
-      resizeMode="cover"   // Faz a imagem ocupar toda a tela
-      style={styles.bg}    // Aplica estilo base
-      imageStyle={{ left: -280 }} // 👈 Desloca a imagem 280px para esquerda
+    <ScrollView 
+      contentContainerStyle={styles.scrollContainer}
+      showsVerticalScrollIndicator={false}
     >
-      {/* Camada escura em cima da imagem para aumentar contraste */}
-      <View style={styles.overlay} />
+      <LinearGradient
+        colors={['#667eea', '#764ba2']}
+        style={styles.gradientBackground}
+      >
+        <View style={styles.container}>
+          
+          {/* Logo/Ícone */}
+          <View style={styles.logoContainer}>
+            <Image
+              source={require('../../assets/welcome-icon.png')} // Substitua pelo seu ícone
+              style={styles.logo}
+              resizeMode="contain"
+            />
+          </View>
 
-      {/* Conteúdo central da tela */}
-      <View style={styles.container}>
-        {/* Logo do app */}
-        <Image
-          source={require("../../assets/images/logoF13.png")}
-          style={styles.logoImg}
-          resizeMode="contain" // Mantém proporção da imagem
-        />
+          {/* Texto de boas-vindas */}
+          <View style={styles.textContainer}>
+            <Text style={styles.welcomeTitle}>
+              Bem-vindo ao App!
+            </Text>
+            <Text style={styles.welcomeSubtitle}>
+              Descubra uma nova experiência com recursos incríveis 
+              e interface intuitiva para melhorar seu dia a dia.
+            </Text>
+          </View>
 
-        {/* Título abaixo da logo */}
-        <Text style={styles.title}>Bem-Vindo</Text>
+          {/* Imagem ilustrativa */}
+          <View style={styles.imageContainer}>
+            <Image
+              source={require('../../assets/welcome-illustration.png')} // Substitua pela sua imagem
+              style={styles.illustration}
+              resizeMode="contain"
+            />
+          </View>
 
-        {/* Campo de entrada: email */}
-        <FormInput
-          label="Email"
-          placeholder="seu@email.com"
-          keyboardType="email-address" // Teclado adaptado para email
-          autoCapitalize="none"        // Não coloca maiúscula automática
-          value={email}
-          onChangeText={setEmail}      // Atualiza estado ao digitar
-        />
+          {/* Botões de ação */}
+          <View style={styles.buttonsContainer}>
+            <TouchableOpacity
+              style={styles.primaryButton}
+              onPress={handleGetStarted}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.primaryButtonText}>
+                Começar agora
+              </Text>
+            </TouchableOpacity>
 
-        {/* Campo de entrada: senha */}
-        <FormInput
-          label="Senha"
-          placeholder="••••••••"
-          secureTextEntry              // Oculta caracteres digitados
-          value={senha}
-          onChangeText={setSenha}      // Atualiza estado ao digitar
-        />
+            <TouchableOpacity
+              style={styles.secondaryButton}
+              onPress={handleSignIn}
+              activeOpacity={0.8}
+            >
+              <Text style={styles.secondaryButtonText}>
+                Já tenho uma conta
+              </Text>
+            </TouchableOpacity>
+          </View>
 
-        {/* Botão de login */}
-        <PrimaryButton
-          title="Entrar"
-          onPress={handleLogin}
-          variant="yellow" // Amarelo (destaque)
-          style={styles.btnPrimary}
-        />
+          {/* Rodapé */}
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>
+              Ao continuar, você concorda com nossos{'\n'}
+              <Text style={styles.footerLink}>Termos de Serviço</Text> e{' '}
+              <Text style={styles.footerLink}>Política de Privacidade</Text>
+            </Text>
+          </View>
 
-        {/* Texto "ou" separando login/cadastro */}
-        <Text style={styles.ou}>ou</Text>
-
-        {/* Botão para ir até a tela de cadastro */}
-        <Link href="/registerTDS241T" asChild>
-          <PrimaryButton
-            title="Cadastrar-se"
-            variant="dark" // Botão escuro
-            style={styles.btnSecondary}
-          />
-        </Link>
-      </View>
-    </ImageBackground>
+        </View>
+      </LinearGradient>
+    </ScrollView>
   );
-}
+};
 
-// 🔹 Estilos
 const styles = StyleSheet.create({
-  // Faz o background ocupar toda a tela
-  bg: { flex: 1, justifyContent: "center" },
-
-  // Overlay escuro sobre a imagem de fundo
-  overlay: {
-    ...StyleSheet.absoluteFillObject,       // Preenche a tela inteira
-    backgroundColor: "rgba(0,0,0,0.45)"     // Fundo preto translúcido
+  scrollContainer: {
+    flexGrow: 1,
   },
-
-  // Container dos elementos centrais
+  gradientBackground: {
+    flex: 1,
+    minHeight: height,
+  },
   container: {
-    padding: 24,       // Espaço interno
-    gap: 14,           // Espaçamento entre os elementos
-    alignItems: "center" // Centraliza horizontalmente
+    flex: 1,
+    padding: 24,
+    justifyContent: 'space-between',
   },
-
-  // Estilo da logo
-  logoImg: {
-    width: 230,   // Largura fixa
-    height: 230,  // Altura fixa
-    marginBottom: 12
+  logoContainer: {
+    alignItems: 'center',
+    marginTop: 40,
+    marginBottom: 20,
   },
-
-  // Estilo do título "Bem-Vindo"
-  title: {
-    color: "#fff",       // Branco
-    fontWeight: "800",   // Bem negrito
-    fontSize: 22,
-    marginBottom: 9
+  logo: {
+    width: 80,
+    height: 80,
+    tintColor: '#fff',
   },
-
-  // Estilo do texto "ou"
-  ou: {
-    textAlign: "center",
-    marginVertical: 10,
-    fontSize: 15,
-    fontWeight: "600",
-    color: "#e6eef5"     // Azul claro
+  textContainer: {
+    alignItems: 'center',
+    marginBottom: 40,
   },
-
-  // Estilo adicional do botão principal (Entrar)
-  btnPrimary: {
-    marginTop: 10,
-    width: "100%",          // Ocupa toda a largura
-    shadowColor: "#000",    // Sombra preta
-    shadowOffset: { width: 0, height: 2 },
+  welcomeTitle: {
+    fontSize: 32,
+    fontWeight: 'bold',
+    color: '#fff',
+    textAlign: 'center',
+    marginBottom: 16,
+  },
+  welcomeSubtitle: {
+    fontSize: 16,
+    color: 'rgba(255, 255, 255, 0.8)',
+    textAlign: 'center',
+    lineHeight: 22,
+    paddingHorizontal: 20,
+  },
+  imageContainer: {
+    alignItems: 'center',
+    marginBottom: 40,
+  },
+  illustration: {
+    width: width * 0.8,
+    height: 200,
+  },
+  buttonsContainer: {
+    marginBottom: 30,
+  },
+  primaryButton: {
+    backgroundColor: '#fff',
+    paddingVertical: 16,
+    borderRadius: 25,
+    alignItems: 'center',
+    marginBottom: 16,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
     shadowOpacity: 0.25,
-    shadowRadius: 3.5,
-    elevation: 4,           // Sombra no Android
+    shadowRadius: 3.84,
+    elevation: 5,
   },
-
-  // Estilo adicional do botão secundário (Cadastrar)
-  btnSecondary: {
-    width: "100%",          // Ocupa toda a largura
-    backgroundColor: "#102a43", // Azul escuro
-    shadowColor: "#000",
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.25,
-    shadowRadius: 3.5,
-    elevation: 4,
-  }
+  primaryButtonText: {
+    color: '#667eea',
+    fontSize: 16,
+    fontWeight: '600',
+  },
+  secondaryButton: {
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.5)',
+    paddingVertical: 16,
+    borderRadius: 25,
+    alignItems: 'center',
+  },
+  secondaryButtonText: {
+    color: '#fff',
+    fontSize: 16,
+    fontWeight: '500',
+  },
+  footer: {
+    alignItems: 'center',
+    marginBottom: 20,
+  },
+  footerText: {
+    color: 'rgba(255, 255, 255, 0.6)',
+    textAlign: 'center',
+    fontSize: 12,
+    lineHeight: 18,
+  },
+  footerLink: {
+    color: '#fff',
+    textDecorationLine: 'underline',
+  },
 });
+
+export default WelcomeScreen;
